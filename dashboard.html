@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IT Learning Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dash.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">📘 <div class="logo-text"><h1>TechNoteCore</h1><p>Comprehensive Note Management System</p></div></div>
+    <a href="index.html" class="logout">Logout</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to TechNoteCore</h1>
+      <p>Access all your semesters, syllabus, notes, and questions in one place</p>
+      
+    </div>
+    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" alt="Notes" />
+  </section>
+
+  <section class="filter">
+    <h3>🎓 Choose Semester</h3>
+    <div class="filter-buttons">
+      <button class="active">All Semesters</button>
+      <button>Semester 1</button> <button>Semester 2</button>
+      <button>Semester 3</button> <button>Semester 4</button>
+      <button>Semester 5</button> <button>Semester 6</button>
+      <button>Semester 7</button> <button>Semester 8</button>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <div class="card-header blue"><h2>1st Semester</h2></div>
+      <div class="card-body">
+        <ul id="sem-1-list">
+          <li>📘 Syllabus</li>
+        </ul>
+        <a href="#" class="view">View Details →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header indigo"><h2>2nd Semester</h2></div>
+      <div class="card-body">
+        <ul id="sem-2-list">
+          <li>📘 Syllabus</li>
+        </ul>
+        <a href="#" class="view">View Details →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header purple"><h2>3rd Semester</h2></div>
+      <div class="card-body">
+        <ul id="sem-3-list">
+          <li>📘 Syllabus</li>
+        </ul>
+        <a href="#" class="view">View Details →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header pink"><h2>4th Semester</h2></div>
+      <div class="card-body">
+        <ul id="sem-4-list">
+          <li>📘 Syllabus (Default)</li>
+        </ul>
+        <a href="#" class="view">View Details →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header purple"><h2>5th Semester</h2></div>
+      <div class="card-body"><ul id="sem-5-list"><li>📘 Syllabus (Default)</li></ul><a href="#" class="view">View Details →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header blue"><h2>6th Semester</h2></div>
+      <div class="card-body"><ul id="sem-6-list"><li>📘 Syllabus (Default)</li></ul><a href="#" class="view">View Details →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header indigo"><h2>7th Semester</h2></div>
+      <div class="card-body"><ul id="sem-7-list"><li>📘 Syllabus (Default)</li></ul><a href="#" class="view">View Details →</a></div>
+    </div>
+    <div class="card">
+      <div class="card-header purple"><h2>8th Semester</h2></div>
+      <div class="card-body"><ul id="sem-8-list"><li>📘 Syllabus (Default)</li></ul><a href="#" class="view">View Details →</a></div>
+    </div>
+  </section>
+
+  <script>
+  async function loadUploadedNotes() {
+    try {
+      const res = await fetch('http://localhost:5000/materials');
+      const materials = await res.json();
+
+      materials.forEach(item => {
+        // Extract semester number (1,2,3...)
+        const semMatch = item.semester.match(/\d+/);
+
+        if (semMatch) {
+          const listId = `sem-${semMatch[0]}-list`;   // ✅ correct template string
+          const listElement = document.getElementById(listId);
+
+          if (listElement) {
+            const li = document.createElement('li');
+
+            // ✅ Correct string with emoji + template literals
+            li.innerHTML = `📝 <a href="http://localhost:5000/uploads/${item.fileName}" target="_blank" style="text-decoration:none; color:inherit;">${item.title}</a>`;
+
+            listElement.appendChild(li);
+          }
+        }
+      });
+
+    } catch (err) {
+      console.error("Could not load dynamic notes:", err);
+    }
+  }
+
+  window.onload = loadUploadedNotes;
+</script>
+
+</body>
+</html>
